@@ -1,0 +1,85 @@
+name: Slack Notify
+
+# Slack #네트워크팀플-02-알림 채널로 GitHub 알림을 보냅니다.
+# 웹훅 주소는 저장소 Secret(SLACK_WEBHOOK_URL)에 있습니다. 코드에 직접 적지 마세요.
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, closed]
+  push:
+    branches: [main]
+  issues:
+    types: [opened, reopened, closed]
+  release:
+    types: [published]
+  create:
+
+permissions: {}
+
+jobs:
+  notify:
+    # 태그 생성과 포크에서 온 PR(Secret을 쓸 수 없음)은 제외
+    if: >-
+      (github.event_name != 'create' || github.event.ref_type == 'branch') &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send Slack message
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          node <<'JS'
+          const fs = require('fs');
+          const e = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          const link = (url, text) => `<${url}|${esc(text).replace(/\|/g, '¦')}>`;
+          const repo = link(e.repository.html_url, e.repository.name);
+          const who = `*${esc(e.sender.login)}*`;
+          const done = { opened: '열었습니다', reopened: '다시 열었습니다', closed: '닫았습니다', ready_for_review: '리뷰 요청 상태로 바꿨습니다' };
+          let text;
+
+          switch (process.env.GITHUB_EVENT_NAME) {
+            case 'pull_request': {
+              const p = e.pull_request;
+              const merged = e.action === 'closed' && p.merged;
+              const icon = merged ? '🟣' : e.action === 'closed' ? '🔴' : '🟢';
+              text = `${icon} ${who} 님이 PR을 ${merged ? '머지했습니다' : done[e.action]} (${repo})\n` +
+                `${link(p.html_url, `#${p.number} ${p.title}`)}\n\`${esc(p.head.ref)}\` → \`${esc(p.base.ref)}\``;
+              break;
+            }
+            case 'push': {
+              const c = e.commits || [];
+              if (!c.length) break;
+              const lines = c.slice(0, 10).map(x =>
+                `• ${link(x.url, x.id.slice(0, 7))} ${esc(x.message.split('\n')[0])} - ${esc(x.author.name)}`);
+              if (c.length > 10) lines.push(`• 외 ${c.length - 10}개`);
+              text = `📦 ${who} 님이 \`main\`에 커밋 ${link(e.compare, `${c.length}개`)}를 올렸습니다 (${repo})\n${lines.join('\n')}`;
+              break;
+            }
+            case 'issues':
+              text = `${e.action === 'closed' ? '✅' : '📌'} ${who} 님이 이슈를 ${done[e.action]} (${repo})\n` +
+                link(e.issue.html_url, `#${e.issue.number} ${e.issue.title}`);
+              break;
+            case 'release':
+              text = `🚀 ${who} 님이 릴리스를 올렸습니다 (${repo})\n${link(e.release.html_url, e.release.name || e.release.tag_name)}`;
+              break;
+            case 'create': {
+              const url = `${e.repository.html_url}/tree/${e.ref.split('/').map(encodeURIComponent).join('/')}`;
+              text = `🌿 ${who} 님이 브랜치를 만들었습니다 (${repo})\n${link(url, e.ref)}`;
+              break;
+            }
+          }
+
+          (async () => {
+            if (!text) return console.log('보낼 내용이 없습니다.');
+            const url = process.env.SLACK_WEBHOOK_URL;
+            if (!url) throw new Error('SLACK_WEBHOOK_URL Secret이 없습니다.');
+            const res = await fetch(url.trim(), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text, unfurl_links: false }),
+            });
+            if (!res.ok) throw new Error(`Slack 응답 ${res.status}: ${await res.text()}`);
+            console.log('Slack 전송 완료');
+          })().catch(err => { console.error(err.message); process.exit(1); });
+          JS
