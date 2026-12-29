@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36e611f2ec434749a7869cd4b11789e7, type: 3}
   m_Name: TeamColorData
   m_EditorClassIdentifier: Assembly-CSharp::TeamColorData
-  _alphaColors:
+  _blueColors:
   - {r: 0.1372549, g: 0, b: 0.94117647, a: 1}
   - {r: 0.54901961, g: 0.078431373, b: 1, a: 1}
   - {r: 0.15686275, g: 0.11764706, b: 0.50980392, a: 1}
   - {r: 0.39215686, g: 0, b: 0.58823529, a: 1}
-  _bravoColors:
+  _redColors:
   - {r: 0.92156863, g: 1, b: 0, a: 1}
   - {r: 0.58823529, g: 0.92156863, b: 0.078431373, a: 1}
   - {r: 0.19607843, g: 1, b: 0.2745098, a: 1}

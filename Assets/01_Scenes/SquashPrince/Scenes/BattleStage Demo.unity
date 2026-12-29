@@ -7573,8 +7573,8 @@ MonoBehaviour:
   _teamColorData: {fileID: 11400000, guid: 2ff2764b61be416aab250d1b7a35db99, type: 2}
   _field: {fileID: 455419980}
   _paintManager: {fileID: 455419979}
-  _alphaSpawn: {fileID: 1604529972}
-  _bravoSpawn: {fileID: 1712813974}
+  _blueSpawn: {fileID: 1604529972}
+  _redSpawn: {fileID: 1712813974}
 --- !u!1 &469517032
 GameObject:
   m_ObjectHideFlags: 0

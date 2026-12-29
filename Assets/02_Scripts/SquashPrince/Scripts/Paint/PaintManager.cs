@@ -13,16 +13,16 @@ public class PaintManager : MonoBehaviour
     // 콜라이더 -> 그 물체의 잉크. 범위 안에서 찾은 콜라이더로 바로 꺼내 쓴다.
     private readonly Dictionary<Collider, InkSurface> _surfaces = new Dictionary<Collider, InkSurface>();
     // 이번 경기의 팀 색. MapManager가 정해지면 넣어 준다.
-    private Color _alphaColor;
-    private Color _bravoColor;
+    private Color _blueColor;
+    private Color _redColor;
 
     private void Awake() => Init();
     private void OnDestroy() => Release();
 
     // 이번 경기의 팀 색을 정한다. 이미 칠한 잉크의 색은 바뀌지 않으므로 경기를 시작하기 전에 부른다.
-    public void SetColors(Color alphaColor, Color bravoColor)
+    public void SetColors(Color blueColor, Color redColor)
     {
-        // TODO: 받은 색을 _alphaColor와 _bravoColor에 넣는다.
+        // TODO: 받은 색을 _blueColor와 _redColor에 넣는다.
     }
 
     // 잉크가 닿은 모든 물체를 칠한다. 맞은 물체만 칠하면 이음새에서 잉크가 끊긴다.

@@ -3,6 +3,6 @@
 public enum Team
 {
     None,
-    Alpha,
-    Bravo
+    Red,
+    Blue
 }

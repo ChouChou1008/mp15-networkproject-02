@@ -17,13 +17,13 @@ public class MapManager : NetworkBehaviour
     [SerializeField] private TeamColorData _teamColorData;
     [SerializeField] private InkField _field;
     [SerializeField] private PaintManager _paintManager;
-    [SerializeField] private SpawnZone _alphaSpawn;
-    [SerializeField] private SpawnZone _bravoSpawn;
+    [SerializeField] private SpawnZone _blueSpawn;
+    [SerializeField] private SpawnZone _redSpawn;
 
     // 칠한 비율(0~100). 방장만 쓰고 모두가 읽는다.
-    private readonly NetworkVariable<float> _alphaScore = new NetworkVariable<float>();
-    private readonly NetworkVariable<float> _bravoScore = new NetworkVariable<float>();
-    // 이번 경기에 뽑힌 색의 번호. x는 Alpha, y는 Bravo이고, 아직 뽑지 않았으면 -1이다.
+    private readonly NetworkVariable<float> _blueScore = new NetworkVariable<float>();
+    private readonly NetworkVariable<float> _redScore = new NetworkVariable<float>();
+    // 이번 경기에 뽑힌 색의 번호. x는 Blue, y는 Red이고, 아직 뽑지 않았으면 -1이다.
     // 각자 뽑으면 플레이어마다 색이 달라지므로 방장이 뽑아 번호만 공유한다. 두 색이 함께 바뀌도록 변수 하나에 담는다.
     private readonly NetworkVariable<Vector2Int> _colorIndex = new NetworkVariable<Vector2Int>(new Vector2Int(-1, -1));
     private bool _isPaintEnabled;
@@ -71,7 +71,7 @@ public class MapManager : NetworkBehaviour
     public Color GetTeamColor(Team team)
     {
         // TODO 1: 아직 뽑지 않았거나(-1) team이 None이면 Color.white를 반환한다.
-        // TODO 2: _colorIndex의 번호로 _teamColorData의 AlphaColors나 BravoColors에서 색을 꺼내 반환한다.
+        // TODO 2: _colorIndex의 번호로 _teamColorData의 BlueColors나 RedColors에서 색을 꺼내 반환한다.
         return Color.white;
     }
 
@@ -171,14 +171,14 @@ public class MapManager : NetworkBehaviour
 
     private void UpdateScore()
     {
-        // TODO: _field의 칸 수로 비율(0~100)을 구해 _alphaScore와 _bravoScore에 넣는다. 전체 칸이 0개일 때를 조심한다.
+        // TODO: _field의 칸 수로 비율(0~100)을 구해 _blueScore와 _redScore에 넣는다. 전체 칸이 0개일 때를 조심한다.
     }
 
     // 팀마다 색을 하나씩 무작위로 뽑는다. 방장만 부른다.
     // 두 팀의 후보가 나뉘어 있어 같은 색이나 비슷한 색이 뽑히지 않는다.
     private void PickTeamColors()
     {
-        // TODO: AlphaColors와 BravoColors에서 번호를 하나씩 뽑아(Random.Range(0, Count)) _colorIndex에 한 번에 넣는다.
+        // TODO: BlueColors와 RedColors에서 번호를 하나씩 뽑아(Random.Range(0, Count)) _colorIndex에 한 번에 넣는다.
         //       using System이 있어 Random이 겹치므로 UnityEngine.Random으로 쓴다.
     }
 
@@ -187,7 +187,7 @@ public class MapManager : NetworkBehaviour
     {
         // TODO 1: 아직 뽑지 않았으면(-1) 끝낸다.
         // TODO 2: GetTeamColor로 두 색을 구해 _paintManager.SetColors에 넣는다.
-        // TODO 3: _alphaSpawn과 _bravoSpawn의 SetColor에 각 팀의 색을 넣는다.
+        // TODO 3: _blueSpawn과 _redSpawn의 SetColor에 각 팀의 색을 넣는다.
         // TODO 4: OnTeamColorChanged를 울린다.
     }
 
@@ -198,14 +198,14 @@ public class MapManager : NetworkBehaviour
 
     private void BindScoreEvent()
     {
-        _alphaScore.OnValueChanged += HandleScoreChanged;
-        _bravoScore.OnValueChanged += HandleScoreChanged;
+        _blueScore.OnValueChanged += HandleScoreChanged;
+        _redScore.OnValueChanged += HandleScoreChanged;
     }
 
     private void UnbindScoreEvent()
     {
-        _alphaScore.OnValueChanged -= HandleScoreChanged;
-        _bravoScore.OnValueChanged -= HandleScoreChanged;
+        _blueScore.OnValueChanged -= HandleScoreChanged;
+        _redScore.OnValueChanged -= HandleScoreChanged;
     }
 
     private void HandleColorChanged(Vector2Int previous, Vector2Int current) => ApplyTeamColors();
