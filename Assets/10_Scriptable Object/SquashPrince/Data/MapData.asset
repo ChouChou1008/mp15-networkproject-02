@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3eb15240611427080ab2b23e91c9d60, type: 3}
+  m_Name: MapData
+  m_EditorClassIdentifier: Assembly-CSharp::MapData
+  _cellSize: 0.5
+  _radiusScale: 0.75
+  _maskSize: 512
+  _scoreInterval: 0.2
+  _playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  _spawnCheckRadius: 0.6
