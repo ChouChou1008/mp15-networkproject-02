@@ -32,7 +32,7 @@ namespace MultiReference
             GameStart();
         }
 
-        private void GameStart()
+        public void GameStart()
         {
             SceneEventProgressStatus status = 
             NetworkManager.Singleton.SceneManager.LoadScene(_gameSceneName, LoadSceneMode.Single);
