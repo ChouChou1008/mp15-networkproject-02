@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4730875685560082851
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6522658764680167562}
+  - component: {fileID: 8725204402976918485}
+  - component: {fileID: 6590741886462661351}
+  m_Layer: 0
+  m_Name: Map Test
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6522658764680167562
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4730875685560082851}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8725204402976918485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4730875685560082851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0ff298aa24047b41a1c66fcddd52198, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InkFieldGizmo
+  _emptyColor: {r: 1, g: 1, b: 1, a: 0.4}
+  _noScoreColor: {r: 1, g: 0.9, b: 0, a: 0.6}
+  _redColor: {r: 0.92156863, g: 1, b: 0, a: 1}
+  _blueColor: {r: 0.39215687, g: 0, b: 0.5882353, a: 1}
+--- !u!114 &6590741886462661351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4730875685560082851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f1b8b1a132335a4689d246b0cb76b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintClicker
+  _paintManager: {fileID: 0}
+  _field: {fileID: 0}
+  _camera: {fileID: 0}
+  _initPos: {x: 0, y: 15, z: -15}
+  _initRot: {x: 45, y: 0, z: 0}
+  _radius: 1
+  _redColor: {r: 0.92156863, g: 1, b: 0, a: 1}
+  _blueColor: {r: 0.39215687, g: 0, b: 0.5882353, a: 1}
