@@ -25422,6 +25422,7 @@ MonoBehaviour:
   - {fileID: 1794563271}
   - {fileID: 1831042006}
   - {fileID: 1921540947}
+  _spawnZoneCalibrate: 0.02
 --- !u!1 &1607294433
 GameObject:
   m_ObjectHideFlags: 0
@@ -27057,6 +27058,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdedaeda3bfed3a448a3d51ce21f0dc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone
+  _mapData: {fileID: 11400000, guid: 314e16b15ad64909827335d1622998be, type: 2}
 --- !u!54 &1703932264
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -27352,6 +27354,7 @@ MonoBehaviour:
   - {fileID: 1645810039}
   - {fileID: 1695458384}
   - {fileID: 1842853012}
+  _spawnZoneCalibrate: 0.02
 --- !u!1 &1713324456
 GameObject:
   m_ObjectHideFlags: 0
