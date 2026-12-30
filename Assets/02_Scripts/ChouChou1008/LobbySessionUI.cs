@@ -24,20 +24,26 @@ public class LobbySessionUI : MonoBehaviour
     [SerializeField] private Image _RollerImage;
     [SerializeField] private Image _SlosherImage;
     
-    
     [Header("Settings")]
     [SerializeField] private GameObject _settingPanel;
     
-    [Header("Online")]
+    
+    [Header("온라인")]
     [SerializeField] private Button _makeRoom;
-    [SerializeField] private Image _onlineImage;
     [SerializeField] private Button _joinRoom;
-    [SerializeField] private Image _joinRoomImage;
     [SerializeField] private TMP_InputField _inputField;
+    [SerializeField] private Button _checkButton;
+    [SerializeField] private Button _backButton;
+    
+    [SerializeField] private Image _onlineImage;
+    [SerializeField] private Image _joinRoomImage;
     [SerializeField] private Image _inputImage;
     
+    [Header("MakeRoomPanel")]
+    [SerializeField] private Button _makeRoomButton;
     
-
+    [Header("JoinRoomPanel")]
+    [SerializeField] private Button _joinRoomButton;
     
 
     private void OnEnable()
