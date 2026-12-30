@@ -18,6 +18,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _direction;
     private Vector3 _velocity;
     
+    public int MoveSpeed { get => _moveSpeed; set => _moveSpeed = value; }
+    public int JumpForce { get => _jumpForce; set => _jumpForce = value; }
+    
     private void Awake() => CahceCompoenets();
     private void OnEnable() => BindInputEvents();
 
@@ -66,7 +69,7 @@ public class PlayerMovement : MonoBehaviour
         // 나중에 변신 후 벽에 붙었을때 사용
         if (_playerController.PlayerSensor.IsWall)
         {
-            _rigidbody.AddForce(transform.up + _playerController.PlayerSensor.Hit.normal * 20, ForceMode.Impulse);
+            _rigidbody.AddForce(transform.up + _playerController.PlayerSensor.WallHit.normal * 20, ForceMode.Impulse);
             _rigidbody.AddForce(transform.up * _jumpForce, ForceMode.Impulse);
             return;
         }
