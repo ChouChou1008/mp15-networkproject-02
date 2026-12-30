@@ -162,7 +162,7 @@
                 {
                     "name": "",
                     "id": "1a3a02a6-7483-4e58-8a77-2b2ce919a8d5",
-                    "path": "<Mouse>/position",
+                    "path": "<Mouse>/delta",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
