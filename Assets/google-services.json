@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "861802218301",
+    "firebase_url": "https://haeparwing-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "haeparwing",
+    "storage_bucket": "haeparwing.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:861802218301:android:1409eff7cb97ff4aa13b54",
+        "android_client_info": {
+          "package_name": "com.heaparwing.firebaseauth"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTScUcVTUD8D3ulZ1E4__0GXPVU8eIqcw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
