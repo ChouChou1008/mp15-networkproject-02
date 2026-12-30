@@ -23,7 +23,7 @@ public class MapManager : NetworkBehaviour
     // 칠한 비율(0~100). 방장만 쓰고 모두가 읽는다.
     private readonly NetworkVariable<float> _blueScore = new NetworkVariable<float>();
     private readonly NetworkVariable<float> _redScore = new NetworkVariable<float>();
-    // 이번 경기에 뽑힌 색의 번호. x는 Blue, y는 Red이고, 아직 뽑지 않았으면 -1이다.
+    // 이번 경기에 뽑힌 색의 번호. x는 Red, y는 Blue이고, 아직 뽑지 않았으면 -1이다.
     // 각자 뽑으면 플레이어마다 색이 달라지므로 방장이 뽑아 번호만 공유한다. 두 색이 함께 바뀌도록 변수 하나에 담는다.
     private readonly NetworkVariable<Vector2Int> _colorIndex = new NetworkVariable<Vector2Int>(new Vector2Int(-1, -1));
     private bool _isPaintEnabled;
