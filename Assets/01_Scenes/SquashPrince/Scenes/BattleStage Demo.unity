@@ -119,6 +119,33 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &219148309 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4415915366750461581, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
+  m_PrefabInstance: {fileID: 2569630647891080780}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &219148310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219148309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f1b8b1a132335a4689d246b0cb76b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintClicker
+  _paintManager: {fileID: 2002437817}
+  _field: {fileID: 2002437813}
+  _camera: {fileID: 2054187938}
+  _initPos: {x: 0, y: 15, z: -15}
+  _initRot: {x: 45, y: 0, z: 0}
+  _radius: 3
+  _isShot: 1
+  _mapData: {fileID: 11400000, guid: 314e16b15ad64909827335d1622998be, type: 2}
+  _redColor: {r: 0.92, g: 1, b: 0, a: 1}
+  _blueColor: {r: 0.14, g: 0, b: 0.94, a: 1}
 --- !u!1 &1005034252
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,6 +322,28 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &2002437813 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8030131647148462724, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
+  m_PrefabInstance: {fileID: 2569630647891080780}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdf2c425bd190894a8c48a2b16053e3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InkField
+--- !u!114 &2002437817 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2936701793679903910, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
+  m_PrefabInstance: {fileID: 2569630647891080780}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86310a5647d41084a8e3d7d1358cabd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintManager
 --- !u!1 &2054187936
 GameObject:
   m_ObjectHideFlags: 0
@@ -491,7 +540,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4415915366750461581, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 219148310}
   m_SourcePrefab: {fileID: 100100000, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
