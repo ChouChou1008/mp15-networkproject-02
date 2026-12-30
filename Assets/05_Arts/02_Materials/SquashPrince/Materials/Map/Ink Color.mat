@@ -90,11 +90,13 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EmissionAmount: 1
-    - _InkBump: 0.015
+    - _InkBump: 0.02
+    - _InkFlow: 2
     - _InkSmoothness: 0.85
     - _InkSoftness: 0.03
     - _InkTiling: 5
     - _InkTiling2: 2.5
+    - _InkWave: 0.2
     - _METALLICSPECGLOSSMAP: 0
     - _Metallic: 0
     - _NoiseBlend: 0.3
