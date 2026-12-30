@@ -147,3 +147,6 @@ crashlytics-build.properties
 /Docs/Templates/DevLog.md
 /[Aa]ssets/[Ii]mports
 /Docs/Personal/
+
+# Rider 개인 설정
+.idea/
