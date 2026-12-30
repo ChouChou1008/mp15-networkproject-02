@@ -608,7 +608,7 @@ GameObject:
   - component: {fileID: 83134152}
   - component: {fileID: 83134151}
   m_Layer: 5
-  m_Name: Login
+  m_Name: Status
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -630,7 +630,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -45, y: -126}
+  m_AnchoredPosition: {x: -45, y: -188}
   m_SizeDelta: {x: 300, y: 70}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &83134151
@@ -653,7 +653,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Game Name
+  m_text: 'Staus
 
 '
   m_isRightToLeft: 0
@@ -2253,7 +2253,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1094377382
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2344,6 +2344,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b95bb731c1bc2da499d895a163feefe6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoginSceneUI
+  _nextSceneName: 
+  _loginPanel: {fileID: 0}
+  _statusText: {fileID: 0}
+  _emailText: {fileID: 0}
+  _passwordText: {fileID: 0}
+  _nameInput: {fileID: 0}
+  _signUpButton: {fileID: 0}
+  _loginButton: {fileID: 0}
+  _signUpPanel: {fileID: 0}
+  _signedInText: {fileID: 0}
+  _playButton: {fileID: 0}
+  _logoutButton: {fileID: 0}
+  _verifyPanel: {fileID: 0}
+  _verifyText: {fileID: 0}
+  _checkButton: {fileID: 0}
+  _resendButton: {fileID: 0}
+  _logOutButton: {fileID: 0}
 --- !u!4 &1180106474
 Transform:
   m_ObjectHideFlags: 0
@@ -3649,7 +3666,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1729496608
 RectTransform:
   m_ObjectHideFlags: 0
