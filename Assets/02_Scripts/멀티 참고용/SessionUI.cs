@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 using TMPro;
@@ -13,24 +14,41 @@ public class SessionUI : MonoBehaviour
 {
    [SerializeField] private int _maxPlayerCount;
    [SerializeField] private int _listSize;
-
+   
    [SerializeField] private GameObject _sessionPanel;
    [SerializeField] private TMP_InputField _roomNameInput;
    [SerializeField] private TMP_InputField _joinCodeInput;
    [SerializeField] private Button _createButton;
    [SerializeField] private Button _refreshButton;
    [SerializeField] private Button _joinButton;
-   [SerializeField]private TextMeshProUGUI _roomCodeText;
-
+   //[SerializeField]private TextMeshProUGUI _roomCodeText;
+   [SerializeField] private RoomPanel _roomPanel;
+   
    [SerializeField] private Button[] _sessionButtons;
    
    private TextMeshProUGUI[] _sessionButtonTexts;
 
    private ISession _session;
    private void Awake() => CacheComponents();
-   private void OnEnable() => BindButtonEvents();
-   private void Start() => BindNetworkEvents();
-   private void OnDisable() => UnBindButtonEvents();
+
+   private void OnEnable()
+   {
+      BindButtonEvents();
+      BindRoomPanelEvents();
+   }
+
+   private void Start()
+   {
+      BindNetworkEvents();
+      RestoreRoom();
+   }
+
+   private void OnDisable()
+   {
+      UnBindButtonEvents();
+      UnbindSessionEvents();
+   }
+
    private void OnDestroy() => UnBindNetworkEvents();
 
 
@@ -46,6 +64,16 @@ public class SessionUI : MonoBehaviour
       _createButton.onClick.RemoveListener(OnCreateButtonClicked);
       _refreshButton.onClick.RemoveListener(OnRefreshButtonClicked);
       _joinButton.onClick.RemoveListener(OnJoinButtonClicked);
+   }
+
+   private void BindRoomPanelEvents()
+   {
+      _roomPanel.OnLeft += HandleRoomLeft;
+   }
+
+   private void UnbindSessionEvents()
+   {
+      _roomPanel.OnLeft -= HandleRoomLeft;
    }
 
    private void BindNetworkEvents()
@@ -69,7 +97,7 @@ public class SessionUI : MonoBehaviour
          await SignInAsync();
          _session = await CreateSessionAsync(roomName);
          HideSessionPanel();
-         ShowRoomCode();
+         ShowRoomPanel();
          // 로그인이 완료된 상황이라면
          // 룸 생성.
 
@@ -106,6 +134,11 @@ public class SessionUI : MonoBehaviour
    {
       QuerySessionsOptions options = new();
       options.Count = _listSize;
+      
+      // 게임이 시작한 방을 refresh를 통해서 검색하지 못하게
+      //FilterField.IsLocked와 "false" 같으면
+      FilterOption filter = new(FilterField.IsLocked,"false",FilterOperation.Equal);
+      options.FilterOptions.Add(filter);
       
       QuerySessionsResults results = await MultiplayerService.Instance.
          QuerySessionsAsync(options);
@@ -150,7 +183,7 @@ public class SessionUI : MonoBehaviour
       {
          await SignInAsync();
          _session = await MultiplayerService.Instance.JoinSessionByCodeAsync(roomCode);
-         ShowRoomCode();
+         ShowRoomPanel();
          HideSessionPanel();
          
          // 조인 시도
@@ -222,7 +255,7 @@ public class SessionUI : MonoBehaviour
       try
       {
          _session = await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId);
-         ShowRoomCode();
+         ShowRoomPanel();
          HideSessionPanel();
       }
       catch (SessionException e)
@@ -273,12 +306,14 @@ public class SessionUI : MonoBehaviour
    
    private void HideSessionPanel()
    {
+      SetButtionInteractable(true);
       _sessionPanel.SetActive(false);     
    }
-
-   private void ShowRoomCode()
+   
+   private void ShowRoomPanel()
    {
-      _roomCodeText.text = $"Room Code: {_session.Code}";
+      //_roomCodeText.text = $"Room Code: {_session.Code}";
+      _roomPanel.Open(_session);
    }
    
 
@@ -290,5 +325,23 @@ public class SessionUI : MonoBehaviour
       {
          _sessionButtonTexts[i] = _sessionButtons[i].GetComponentInChildren<TextMeshProUGUI>();
       }
+   }
+
+   private void HandleRoomLeft()
+   {
+      _session = null;
+      _sessionPanel.SetActive(true);
+   }
+
+   private void RestoreRoom()
+   {
+      // 연결이 없으면 복원할 방도 없음 (첫 진입 시엔 서비스 초기화 전이라 MultiplayerService.Instance가 null)
+      if (!NetworkManager.Singleton.IsListening) return;
+
+      _session = MultiplayerService.Instance.Sessions.Values.FirstOrDefault();
+      if (_session == null) return;
+
+      HideSessionPanel();
+      ShowRoomPanel();
    }
 }

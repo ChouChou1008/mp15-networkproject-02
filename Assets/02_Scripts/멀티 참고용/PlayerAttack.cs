@@ -72,7 +72,7 @@ public class PlayerAttack : NetworkBehaviour
         NetworkObject projectile = _projectilePrefab.InstantiateAndSpawn(
             NetworkManager,
             NetworkManager.ServerClientId,
-            false,
+            true,
             false,
             false,
             _mazzleTransform.position,
