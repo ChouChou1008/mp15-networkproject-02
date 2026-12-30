@@ -11,10 +11,9 @@ public class PlayerSensor : MonoBehaviour
     [SerializeField] private bool _isGrounded;
     
     private PlayerController _playerController;
-    
     private RaycastHit _hit;
-    public RaycastHit Hit => _hit;
     
+    public RaycastHit Hit => _hit;
     public bool IsWall => _isWall;
     public bool IsGrounded => _isGrounded;
     

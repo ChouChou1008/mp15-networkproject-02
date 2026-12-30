@@ -8831,8 +8831,10 @@ GameObject:
   - component: {fileID: 471537298}
   - component: {fileID: 471537300}
   - component: {fileID: 471537301}
+  - component: {fileID: 471537305}
   - component: {fileID: 471537302}
   - component: {fileID: 471537303}
+  - component: {fileID: 471537304}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -8947,6 +8949,33 @@ MonoBehaviour:
   _groundCheckDistance: 0.2
   _isWall: 0
   _isGrounded: 0
+--- !u!114 &471537304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471537297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a7ee406edd1b2449267f4fd56bc8da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerState
+--- !u!114 &471537305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471537297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e58366b8dcc51df4c9a1dd4d34cc9207, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  _playerSensor: {fileID: 471537303}
+  _playerState: {fileID: 471537304}
+  _playerMovement: {fileID: 471537302}
 --- !u!1001 &492466335
 PrefabInstance:
   m_ObjectHideFlags: 0

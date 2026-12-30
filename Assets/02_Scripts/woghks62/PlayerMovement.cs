@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private int _moveSpeed;
     [SerializeField] private int _jumpForce;
 
+    private PlayerController _playerController;
     private Rigidbody _rigidbody;
     private Vector3 _direction;
     private Vector3 _velocity;
@@ -18,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake() => CahceCompoenets();
     private void OnEnable() => BindInputEvents();
 
-    private void FixedUpdate()
+    public void Move()
     {
         _direction = new Vector3(_moveInput.x, 0, _moveInput.y);
         _velocity = _direction * _moveSpeed;
@@ -53,11 +54,23 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnJump(InputAction.CallbackContext ctx)
     {
+        // 나중에 변신 후 벽에 붙었을때 사용
+        if (_playerController.PlayerSensor.IsWall)
+        {
+            _rigidbody.AddForce(transform.up + _playerController.PlayerSensor.Hit.normal * 20, ForceMode.Impulse);
+            _rigidbody.AddForce(transform.up * _jumpForce, ForceMode.Impulse);
+            return;
+        }
+        
+        
+        if (!_playerController.PlayerSensor.IsGrounded) return;
+        
         _rigidbody.AddForce(transform.up * _jumpForce, ForceMode.Impulse);
     }
     
     private void CahceCompoenets()
     {
         _rigidbody = GetComponent<Rigidbody>();
+        _playerController = GetComponent<PlayerController>();
     }
 }
