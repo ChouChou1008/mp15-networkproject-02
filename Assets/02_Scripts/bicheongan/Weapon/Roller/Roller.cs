@@ -45,6 +45,8 @@ public class Roller : NetworkBehaviour
     private bool _isRollReserved; // 휘두르기가 끝나면 굴릴지. 마지막 명령이 가로 공격이면 true (Owner만 사용)
     private bool _isVerticalMode; // 키를 누르면 세로로 공격할지. 플레이어가 정한다 (Owner만 사용)
 
+    private Team _team = Team.Blue;
+
     // 플레이어 파트가 이동 속도를 정할 때 읽는다.
     public bool IsRolling => _isRolling.Value;
     public float RollMoveSpeedRate => _rollMoveSpeedRate;
@@ -328,9 +330,10 @@ public class Roller : NetworkBehaviour
     private void Paint(Vector3 start, Vector3 end, Vector3 normal)
     {
 #if UNITY_EDITOR
-        Debug.Log($"방장 칠하기: {start} ~ {end} / {normal} / 반지름 {_paintRadius}");
+        //Debug.Log($"방장 칠하기: {start} ~ {end} / {normal} / 반지름 {_paintRadius}");
 #endif
         // TODO: [합칠 때] MapManager.Instance.Paint를 부른다. 팀이 필요하다.
+        MapManager.Instance.Paint(start,end, normal, _paintRadius, _team);
     }
 
     // ───────── 공통 ─────────
