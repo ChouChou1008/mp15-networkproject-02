@@ -15,6 +15,10 @@ MonoBehaviour:
   _cellSize: 0.5
   _radiusScale: 0.75
   _maskSize: 512
+  _maxExtend: 2.4
+  _minExtend: 1.4
+  _maxAngle: 10
+  _minAngle: 60
   _scoreInterval: 0.2
   _playerLayer:
     serializedVersion: 2

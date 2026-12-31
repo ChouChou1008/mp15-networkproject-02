@@ -10,10 +10,11 @@ public class PlayerSensor : MonoBehaviour
     [SerializeField] private bool _isWall;
     [SerializeField] private bool _isGrounded;
     
-    private PlayerController _playerController;
-    private RaycastHit _hit;
+    private RaycastHit _wallhit;
+    private RaycastHit _groundhit;
     
-    public RaycastHit Hit => _hit;
+    public RaycastHit WallHit => _wallhit;
+    public RaycastHit GroundHit => _groundhit;
     public bool IsWall => _isWall;
     public bool IsGrounded => _isGrounded;
     
@@ -28,7 +29,7 @@ public class PlayerSensor : MonoBehaviour
         _isWall = Physics.Raycast(
             transform.position + new Vector3(0,0.1f,0),
             transform.forward,
-            out _hit,
+            out _wallhit,
             _wallCheckDistance,
             _wallLayer);
     }
@@ -38,6 +39,7 @@ public class PlayerSensor : MonoBehaviour
         _isGrounded = Physics.Raycast(
             transform.position + new Vector3(0,0.1f,0),
             Vector3.down,
+            out _groundhit,
             _groundCheckDistance,
             _groundLayer);
     }
