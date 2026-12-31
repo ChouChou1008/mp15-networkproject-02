@@ -149,10 +149,9 @@ public class MapManager : NetworkBehaviour
     // direction은 총알이 날아가던 방향이다. 롤러처럼 양 끝을 직접 정하는 무기는 Paint를 쓴다.
     public void PaintShot(Vector3 point, Vector3 direction, Vector3 normal, float radius, Team team)
     {
-        // TODO 1: ShotShape.GetStroke로 end와 strokeRadius를 구한다.
         ShotShape.GetStroke(_mapData, point,direction, normal, radius, out Vector3 end, out float strokeRadius);
 
-        // TODO 2: 구한 값으로 Paint를 부른다. 방장인지와 칠하기가 켜져 있는지는 Paint가 확인한다.
+        // 방장인지와 칠하기가 켜져 있는지는 Paint가 확인한다.
         Paint(point, end, normal, strokeRadius, team);
     }
 
