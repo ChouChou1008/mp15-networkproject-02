@@ -5108,10 +5108,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSensor
   _wallLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 193
   _groundLayer:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 193
   _wallCheckDistance: 0.6
   _groundCheckDistance: 0.2
   _isWall: 0
@@ -5133,6 +5133,8 @@ MonoBehaviour:
   _moveInput: {x: 0, y: 0}
   _moveSpeed: 5
   _jumpForce: 5
+  _climbSpeed: 5
+  _wallTopJumpForce: 6
 --- !u!114 &1961258398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5753,7 +5755,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1126395042288342391, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 2470622502
+      value: 2041904613
       objectReference: {fileID: 0}
     - target: {fileID: 1792197230714234937, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
       propertyPath: m_IsActive
@@ -5928,6 +5930,7 @@ MonoBehaviour:
   _field: {fileID: 2569630647891080782}
   _paintManager: {fileID: 2569630647891080783}
   _splashManager: {fileID: 0}
+  _rippleManager: {fileID: 0}
   _redSpawn: {fileID: 251712831}
   _blueSpawn: {fileID: 1629130880}
 --- !u!1660057539 &9223372036854775807
