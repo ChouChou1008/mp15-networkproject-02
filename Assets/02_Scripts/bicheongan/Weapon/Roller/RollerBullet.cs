@@ -12,7 +12,6 @@ public class RollerBullet : MonoBehaviour
     private HashSet<Playerhealth> _hitTargets; // 같은 휘두르기의 덩어리들이 함께 쓰는, 이미 맞은 대상
     private Roller _roller; // 휘두른 무기
     private Rigidbody _rigidbody;
-    private Vector3 _startPosition; // 날아간 거리를 잴 시작 위치
     private bool _canJudge; // 방장 화면의 덩어리인지
 
     private void Awake() => CacheComponent();
@@ -21,27 +20,39 @@ public class RollerBullet : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         // TODO 1: _canJudge가 true이면
-        //   1-1: 부딪힌 지점의 위치와 방향을 얻는다.
-        //   1-2: _startPosition에서 지금 위치까지의 거리를 구한다.
-        //   1-3: _roller.Hit을 부른다.
+        if(_canJudge == true)
+        {
+            //   1-1: 부딪힌 지점의 위치와 방향을 얻는다.
+            ContactPoint contactPoint = collision.GetContact(0);
+            //   1-3: _roller.Hit을 부른다.
+            _roller.Hit(collision.collider, contactPoint.point, contactPoint.normal, _hitTargets);
+        }
         // TODO 2: 판정 여부와 관계없이 덩어리를 없앤다.
+        Destroy(gameObject);
     }
 
     // 만든 직후 Roller가 부른다. Start보다 먼저 실행된다.
     public void Setup(Roller roller, bool canJudge, HashSet<Playerhealth> hitTargets)
     {
         // TODO: 받은 값을 필드에 저장한다.
+        _roller = roller;
+        _canJudge = canJudge;
+        _hitTargets = hitTargets;
     }
 
     private void CacheComponent()
     {
         // TODO: Rigidbody를 찾아 _rigidbody에 넣는다.
+        _rigidbody = GetComponent<Rigidbody>();
     }
 
     private void Init()
     {
-        // TODO 1: _startPosition을 지금 위치로 정한다.
         // TODO 2: 앞쪽 속도와 위쪽 속도를 더해 _rigidbody의 처음 속도로 넣는다.
+        Vector3 p0 = (transform.forward * _forwardSpeed) + (transform.up * _upSpeed);
+        _rigidbody.linearVelocity = p0;
         // TODO 3: _lifetime 뒤에 덩어리를 없앤다. Destroy의 두 번째 값을 쓰면 코루틴이 필요 없다.
+        Destroy(gameObject, _lifetime);
+
     }
 }
