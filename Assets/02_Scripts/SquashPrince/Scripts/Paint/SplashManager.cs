@@ -11,6 +11,10 @@ public class SplashManager : MonoBehaviour
     [SerializeField] private ParticleSystem _splashPrefab;
     [Tooltip("칠하는 반지름이 1m일 때 튀김의 크기 배율")]
     [SerializeField] private float _scalePerRadius = 1.5f;
+    [Tooltip("잠수할 때 튀김의 크기 배율. Y는 높이, X와 Z는 넓이이다")]
+    [SerializeField] private Vector3 _diveScale = new Vector3(1.5f, 0.7f, 1.5f);
+    [Tooltip("잠수에서 나올 때 튀김의 크기 배율. Y는 높이, X와 Z는 넓이이다")]
+    [SerializeField] private Vector3 _comeOutScale = new Vector3(1.2f, 1.6f, 1.2f);
 
     // 쉬고 있는 튀김을 모아 두는 풀과, 재생 중인 튀김의 목록
     private ObjectPool<ParticleSystem> _particlePools;
@@ -22,11 +26,33 @@ public class SplashManager : MonoBehaviour
     // position에서 normal 방향으로 튀김을 재생한다. radius는 칠하는 반지름, color는 팀 색이다.
     public void Play(Vector3 position, Vector3 normal, float radius, Color color)
     {
+        PlayScaled(position, normal, Vector3.one * radius * _scalePerRadius, color);
+    }
+
+    // 잠수나 등장 튀김을 재생한다. wasDiving은 방금까지 잠수 중이었는지이며, false면 잠수, true면 등장이다. 크기는 Inspector에서 정한 값을 쓴다.
+    public void PlayDive(Vector3 position, Vector3 normal, Color color, bool wasDiving)
+    {
+        switch (wasDiving)
+        {
+            case true:
+                PlayScaled(position, normal, _comeOutScale, color);
+                break;
+
+            case false:
+                PlayScaled(position, normal, _diveScale, color);
+                break;
+
+        }
+    }
+
+    // scale 크기로 튀김을 재생한다. 총알, 잠수, 등장 튀김이 함께 쓴다.
+    private void PlayScaled(Vector3 position, Vector3 normal, Vector3 scale, Color color)
+    {
         // 다시 쓰는 튀김은 지난번 방향으로 돌아가 있으므로, 항상 Vector3.up을 기준으로 돌린다.
         ParticleSystem get = _particlePools.Get();
         get.transform.position = position;
         get.transform.rotation = Quaternion.FromToRotation(Vector3.up, normal);
-        get.transform.localScale = Vector3.one * radius * _scalePerRadius;
+        get.transform.localScale = scale;
 
         // 막과 방울은 파티클이 따로이므로 모두 팀 색으로 바꾼다.
         ParticleSystem[] components = get.transform.GetComponentsInChildren<ParticleSystem>();

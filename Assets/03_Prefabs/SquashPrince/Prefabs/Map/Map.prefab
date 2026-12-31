@@ -2181,6 +2181,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplashManager
   _splashPrefab: {fileID: 6308660896146592962, guid: 01272adc0186b004e87a5fc9ebf04e47, type: 3}
   _scalePerRadius: 5
+  _diveScale: {x: 3, y: 1.4, z: 3}
+  _comeOutScale: {x: 2.4, y: 3.2, z: 2.4}
 --- !u!114 &8030131647148462724
 MonoBehaviour:
   m_ObjectHideFlags: 0

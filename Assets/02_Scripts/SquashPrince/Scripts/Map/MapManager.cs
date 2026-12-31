@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
@@ -134,6 +135,15 @@ public class MapManager : NetworkBehaviour
         return result;
     }
 
+    // 칠하지 않고 튀김만 모두의 화면에 재생한다. 잠수와 등장처럼 바닥을 칠하지 않는 튀김에 쓴다.
+    // 방장이 아니어도 부를 수 있다. 명령이 모두에게 가므로, 튀김을 일으킨 본인만 한 번 부른다.
+    // position은 튀김이 나올 위치, normal은 그 면의 바깥 방향이다. wasDiving은 방금까지 잠수 중이었는지이며, false면 잠수, true면 등장 튀김이다.
+    public void PlaySplash(Vector3 position, Vector3 normal, Team team, bool wasDiving)
+    {
+        // 잠수한 본인이 부르므로 방장인지 확인하지 않는다. 여기서 직접 재생하면 부른 사람의 화면에만 나온다.
+        PlaySplashRpc(position, normal, team, wasDiving);
+    }
+
     // ───────── 무기, 체력 담당이 쓰는 기능 ─────────
 
     // start와 end를 이은 선분에서 radius 안을 team 색으로 칠한다. 두 위치가 같으면 원이 된다.
@@ -260,6 +270,13 @@ public class MapManager : NetworkBehaviour
         if (!_paintManager.Paint(start, end, normal, radius, team)) return;
 
         _field.Paint(start, end, normal, radius, team);
+    }
+
+    // 모든 플레이어에서 실행된다. 칸과 점수는 바꾸지 않는다.
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlaySplashRpc(Vector3 position, Vector3 normal, Team team, bool wasDiving)
+    {
+        _splashManager.PlayDive(position, normal, GetTeamColor(team), wasDiving);
     }
 
     [Rpc(SendTo.ClientsAndHost)]
