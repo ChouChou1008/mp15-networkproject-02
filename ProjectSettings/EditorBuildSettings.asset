@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/01_Scenes/Game.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/01_Scenes/ChouChou1008/LoginScene.unity
+    guid: d5af7f4abd444ba47af2d00746d51b39
+  - enabled: 1
+    path: Assets/01_Scenes/ChouChou1008/LobbyScene.unity
+    guid: f03cc95e9219e714f9dcbcf26465ee1d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
