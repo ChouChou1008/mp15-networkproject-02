@@ -8,7 +8,8 @@ using UnityEngine.UI;
 using Firebase.Auth;
 using Firebase;
 
-
+namespace MultiReference
+{
 public class RoomPanel : MonoBehaviour
 {
     [SerializeField] private string _nameKey = "name";
@@ -322,4 +323,7 @@ public class RoomPanel : MonoBehaviour
        }
        return string.IsNullOrEmpty(property.Value) ?shortId : property.Value;
    }
+}
+
+
 }

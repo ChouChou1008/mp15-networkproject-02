@@ -31,6 +31,13 @@ public class PlayerState : MonoBehaviour
         OnMoveStateChanged?.Invoke(_moveState);
     }
 
+    // 바닥 상태는 다른 스크립트가 읽기만 하므로 변경 이벤트가 없다.
+    public void SetGroundType(GroundType groundType)
+    {
+        // _groundType에 받은 값을 넣는다.
+        _groundType = groundType;
+    }
+
     public void SetLifeState(LifeState lifeState)
     {
         if(_lifeState == lifeState) return;

@@ -14,6 +14,17 @@ public class MapData : ScriptableObject
     [Tooltip("물체 하나의 마스크 크기(픽셀). 1024로 높이면 선명하지만 메모리를 4배 쓴다")]
     [SerializeField] private int _maskSize = 512;
 
+    [Header("총알 자국")]
+    // 배율은 폭에 대한 길이이다. 1이면 원, 2면 길이가 폭의 두 배이다.
+    // 면과 이루는 각도가 _maxAngle보다 작으면 최대 배율, _minAngle보다 크면 최소 배율이다.
+    [Tooltip("스치듯이 맞았을때 늘리는 비율")]
+    [SerializeField] private float _maxExtend = 2.4f;
+    [SerializeField] private float _minExtend = 1.4f;
+
+    [Tooltip("최대 / 최소 각도")]
+    [SerializeField] private float _maxAngle = 10f;
+    [SerializeField] private float _minAngle = 60f;
+
     [Header("점수")]
     [Tooltip("점수를 공유하는 간격(초)")]
     [SerializeField] private float _scoreInterval = 0.2f;
@@ -27,6 +38,11 @@ public class MapData : ScriptableObject
     public float CellSize => _cellSize;
     public float RadiusScale => _radiusScale;
     public int MaskSize => _maskSize;
+    public float MaxExtend => _maxExtend;
+    public float MinExtend => _minExtend;
+    public float MaxAngle => _maxAngle;
+    public float MinAngle => _minAngle;
+
     public float ScoreInterval => _scoreInterval;
     public LayerMask PlayerLayer => _playerLayer;
     public float SpawnCheckRadius => _spawnCheckRadius;
