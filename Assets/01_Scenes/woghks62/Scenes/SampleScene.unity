@@ -9023,6 +9023,7 @@ GameObject:
   - component: {fileID: 471537304}
   - component: {fileID: 471537306}
   - component: {fileID: 471537308}
+  - component: {fileID: 471537309}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -9223,8 +9224,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   ShowTopMostFoldoutHeaderGroup: 1
-  _testInput: {fileID: 8091378144700888124, guid: 897d58b32eb24884a9d2ca907d6a2cbb, type: 3}
   _maxHealth: 100
+--- !u!114 &471537309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471537297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95819a645b64d7849ad5fc05a3078e94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFormChanger
+  _divingAction: {fileID: 2603784587038059675, guid: 897d58b32eb24884a9d2ca907d6a2cbb, type: 3}
+  _humanModel: {fileID: 1397906884}
+  _jellyFishModel: {fileID: 568050345}
 --- !u!1001 &492466335
 PrefabInstance:
   m_ObjectHideFlags: 0
