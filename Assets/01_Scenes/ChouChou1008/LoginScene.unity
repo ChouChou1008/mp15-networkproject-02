@@ -543,8 +543,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55.9
-  m_fontSizeBase: 55.9
+  m_fontSize: 56
+  m_fontSizeBase: 56
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -819,8 +819,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14
-  m_fontSizeBase: 14
+  m_fontSize: 56
+  m_fontSizeBase: 56
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1277,8 +1277,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14
-  m_fontSizeBase: 14
+  m_fontSize: 56
+  m_fontSizeBase: 56
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2253,7 +2253,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1094377382
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2344,23 +2344,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b95bb731c1bc2da499d895a163feefe6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoginSceneUI
-  _nextSceneName: 
-  _loginPanel: {fileID: 0}
-  _statusText: {fileID: 0}
-  _emailText: {fileID: 0}
-  _passwordText: {fileID: 0}
-  _nameInput: {fileID: 0}
-  _signUpButton: {fileID: 0}
-  _loginButton: {fileID: 0}
-  _signUpPanel: {fileID: 0}
-  _signedInText: {fileID: 0}
-  _playButton: {fileID: 0}
-  _logoutButton: {fileID: 0}
-  _verifyPanel: {fileID: 0}
-  _verifyText: {fileID: 0}
-  _checkButton: {fileID: 0}
-  _resendButton: {fileID: 0}
-  _logOutButton: {fileID: 0}
+  _nextSceneName: LobbyScene
+  _loginPanel: {fileID: 1729496607}
+  _statusText: {fileID: 83134151}
+  _emailText: {fileID: 30204837}
+  _passwordText: {fileID: 1355693620}
+  _nameInput: {fileID: 1224198628}
+  _signUpButton: {fileID: 1997326067}
+  _loginButton: {fileID: 852830143}
+  _signUpPanel: {fileID: 231601971}
+  _signedInText: {fileID: 1439971354}
+  _playButton: {fileID: 863463475}
+  _logoutButton: {fileID: 1830722963}
+  _verifyPanel: {fileID: 1094377381}
+  _verifyText: {fileID: 1911698438}
+  _checkButton: {fileID: 1844652238}
+  _resendButton: {fileID: 1948427112}
+  _verifylogOutButton: {fileID: 860547424}
 --- !u!4 &1180106474
 Transform:
   m_ObjectHideFlags: 0
@@ -2891,8 +2891,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55.9
-  m_fontSizeBase: 55.9
+  m_fontSize: 56
+  m_fontSizeBase: 56
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2956,7 +2956,7 @@ GameObject:
   - component: {fileID: 1439971355}
   - component: {fileID: 1439971354}
   m_Layer: 5
-  m_Name: UserName
+  m_Name: SignText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3001,7 +3001,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'User Name
+  m_text: 'Sign
 
 '
   m_isRightToLeft: 0
@@ -3666,7 +3666,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1729496608
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4193,8 +4193,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14
-  m_fontSizeBase: 14
+  m_fontSize: 56
+  m_fontSizeBase: 56
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4490,8 +4490,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55.9
-  m_fontSizeBase: 55.9
+  m_fontSize: 56
+  m_fontSizeBase: 56
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
