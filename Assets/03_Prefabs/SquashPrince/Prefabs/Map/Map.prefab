@@ -2169,6 +2169,11 @@ MonoBehaviour:
   _rippleManager: {fileID: 3405119061780569666}
   _redSpawn: {fileID: 1286269000700112551}
   _blueSpawn: {fileID: 5764764757718173114}
+  _deathRadius: 2.5
+  _deathRayLength: 3
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &6435652101988264244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2185,6 +2190,7 @@ MonoBehaviour:
   _scalePerRadius: 5
   _diveScale: {x: 3, y: 1.4, z: 3}
   _comeOutScale: {x: 2.4, y: 3.2, z: 2.4}
+  _burstPrefab: {fileID: 7634622870110318022, guid: 3179372d88159454cbf17d72804a309b, type: 3}
 --- !u!114 &8030131647148462724
 MonoBehaviour:
   m_ObjectHideFlags: 0
