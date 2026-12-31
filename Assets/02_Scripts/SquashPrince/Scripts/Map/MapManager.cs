@@ -21,6 +21,7 @@ public class MapManager : NetworkBehaviour
     [SerializeField] private InkField _field;
     [SerializeField] private PaintManager _paintManager;
     [SerializeField] private SplashManager _splashManager;
+    [SerializeField] private RippleManager _rippleManager;
     [SerializeField] private SpawnZone _redSpawn;
     [SerializeField] private SpawnZone _blueSpawn;
 
@@ -142,6 +143,13 @@ public class MapManager : NetworkBehaviour
     {
         // 잠수한 본인이 부르므로 방장인지 확인하지 않는다. 여기서 직접 재생하면 부른 사람의 화면에만 나온다.
         PlaySplashRpc(position, normal, team, wasDiving);
+    }
+
+    // 잠수한 플레이어가 지나간 자리에 잔물결을 남긴다. RippleEmitter가 부르므로 직접 부르지 않는다.
+    // 모두에게 보내지 않고 부른 사람의 화면에만 나온다. normal은 그 면의 바깥 방향이다.
+    public void AddRipple(Vector3 position, Vector3 normal)
+    {
+        _rippleManager.Add(position, normal);
     }
 
     // ───────── 무기, 체력 담당이 쓰는 기능 ─────────
@@ -285,6 +293,8 @@ public class MapManager : NetworkBehaviour
         _field.Clear();
 
         _paintManager.Clear();
+
+        _rippleManager.Clear();
     }
 
     // 정해진 간격(_mapData.ScoreInterval)마다 방장의 점수를 공유한다.
