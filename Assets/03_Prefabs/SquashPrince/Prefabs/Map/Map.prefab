@@ -2095,6 +2095,7 @@ GameObject:
   - component: {fileID: 3360899333504934336}
   - component: {fileID: 1126395042288342391}
   - component: {fileID: 4067575749773770488}
+  - component: {fileID: 6435652101988264244}
   - component: {fileID: 8030131647148462724}
   - component: {fileID: 2936701793679903910}
   m_Layer: 0
@@ -2131,7 +2132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2089217709
+  GlobalObjectIdHash: 2470622502
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -2163,8 +2164,23 @@ MonoBehaviour:
   _teamColorData: {fileID: 11400000, guid: 2ff2764b61be416aab250d1b7a35db99, type: 2}
   _field: {fileID: 8030131647148462724}
   _paintManager: {fileID: 2936701793679903910}
+  _splashManager: {fileID: 6435652101988264244}
   _redSpawn: {fileID: 1286269000700112551}
   _blueSpawn: {fileID: 5764764757718173114}
+--- !u!114 &6435652101988264244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518878005011625814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc2c9d0d460ced84e99f4ee99012e0b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SplashManager
+  _splashPrefab: {fileID: 6308660896146592962, guid: 01272adc0186b004e87a5fc9ebf04e47, type: 3}
+  _scalePerRadius: 5
 --- !u!114 &8030131647148462724
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -19,6 +19,8 @@ public class PaintClicker : MonoBehaviour
     [SerializeField] private bool _isShot = true;
     [Tooltip("늘리는 배율과 각도를 읽을 설정 파일")]
     [SerializeField] private MapData _mapData;
+    [Tooltip("총알 자국을 칠할 때 튀김을 재생한다. 비워 두면 칠하기만 한다")]
+    [SerializeField] private SplashManager _splashManager;
 
     [Header("색")]
     [SerializeField] private Color _redColor = new Color(0.92f, 1f, 0f);
@@ -58,6 +60,12 @@ public class PaintClicker : MonoBehaviour
         Vector3 end = hit.point;
         float radius = _radius;
         if (_isShot) ShotShape.GetStroke(_mapData, hit.point, ray.direction, hit.normal, _radius, out end, out radius);
+
+        // MapManager의 PaintShot처럼 총알 자국일 때만, 엄폐물에 맞아도 튀김이 나오게 한다.
+        if (_isShot && _splashManager != null)
+        {
+            _splashManager.Play(hit.point, hit.normal, radius, team == Team.Red ? _redColor : _blueColor);
+        }
 
         // 엄폐물에만 맞았으면 칸도 바꾸지 않는다.
         if (!_paintManager.Paint(hit.point, end, hit.normal, radius, team)) return;

@@ -19,6 +19,7 @@ public class MapManager : NetworkBehaviour
     [SerializeField] private TeamColorData _teamColorData;
     [SerializeField] private InkField _field;
     [SerializeField] private PaintManager _paintManager;
+    [SerializeField] private SplashManager _splashManager;
     [SerializeField] private SpawnZone _redSpawn;
     [SerializeField] private SpawnZone _blueSpawn;
 
@@ -142,17 +143,19 @@ public class MapManager : NetworkBehaviour
     {
         if (!IsServer || !_isPaintEnabled) return;
 
-        PaintRpc(start, end, normal, radius, team);
+        PaintRpc(start, end, normal, radius, team, false);
     }
 
     // 날아온 총알이 맞은 곳을 칠한다. 비스듬히 맞을수록 날아가던 방향으로 길쭉해진다. 방장만 부른다.
     // direction은 총알이 날아가던 방향이다. 롤러처럼 양 끝을 직접 정하는 무기는 Paint를 쓴다.
     public void PaintShot(Vector3 point, Vector3 direction, Vector3 normal, float radius, Team team)
     {
+        if (!IsServer || !_isPaintEnabled) return;
+
         ShotShape.GetStroke(_mapData, point,direction, normal, radius, out Vector3 end, out float strokeRadius);
 
-        // 방장인지와 칠하기가 켜져 있는지는 Paint가 확인한다.
-        Paint(point, end, normal, strokeRadius, team);
+        // Paint를 거치면 튀김이 나오지 않으므로 명령을 직접 보낸다.
+        PaintRpc(point, end, normal, strokeRadius, team, true);
     }
 
     // position이 team에게 적 리스폰 구역인지 알려 준다.
@@ -248,8 +251,11 @@ public class MapManager : NetworkBehaviour
     // 모든 플레이어에서 실행된다. 기본값이 Reliable이라 보낸 순서대로 도착한다.
     // 순서가 바뀌면 플레이어마다 칸의 팀이 달라지므로 Unreliable로 바꾸지 않는다.
     [Rpc(SendTo.ClientsAndHost)]
-    private void PaintRpc(Vector3 start, Vector3 end, Vector3 normal, float radius, Team team)
+    private void PaintRpc(Vector3 start, Vector3 end, Vector3 normal, float radius, Team team, bool isShot)
     {
+        // 총알이면 맞은 곳에 팀 색 튀김을 재생한다. 엄폐물에 맞아도 나오도록 칠하기보다 먼저 한다.
+        if(isShot) _splashManager.Play(start, normal, radius, GetTeamColor(team));
+
         // false면 엄폐물처럼 칠할 수 없는 곳에만 맞은 것이므로 칸도 바꾸지 않는다.
         if (!_paintManager.Paint(start, end, normal, radius, team)) return;
 
