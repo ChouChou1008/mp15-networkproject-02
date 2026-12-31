@@ -86,20 +86,65 @@ public class PlayerController : MonoBehaviour
         return true;
     }
 
+    // 해파리 형태로 우리 팀 색 벽 앞에 있을 때만 오를 수 있다. 오르기 시작할 때는 W를 눌러야 한다.
+    // 매번 다시 확인하므로, 오르는 중에 조건이 하나라도 어긋나면 벽에서 떨어진다.
+    private bool CanClimb()
+    {
+        // _playerState의 형태가 해파리가 아니면 false를 돌려준다.
+        if(_playerState.PlayerForm != PlayerForm.JellyFish) return false;
+        // _playerSensor가 벽을 찾지 못했거나 _team이 None이면 false를 돌려준다.
+        if(!_playerSensor.IsWall || _team == Team.None) return false;
+        // 땅에 닿아 있거나 아직 Climbing 상태가 아닐 때, W 입력(_playerMovement.MoveInput.y)이 0 이하이면 false를 돌려준다. 벽 옆에 서 있기만 할 때는 잠수해야 한다.
+        if (_playerSensor.IsGrounded || _playerState.MoveState != MoveState.Climbing)
+        {
+            if(_playerMovement.MoveInput.y <= 0) return false;
+        }
+        // _playerSensor의 WallHit이 _team의 색인지를 MapManager의 IsPaintedBy()로 확인해 돌려준다.
+        return MapManager.Instance.IsPaintedBy(_team, _playerSensor.WallHit);
+    }
+
+    // 오르던 벽에서 떨어질 때 한 번 불린다. 왜 떨어졌는지에 따라 다르게 처리한다.
+    private void LeaveWall()
+    {
+        // 땅에 닿아 있으면 끝낸다. 벽을 타고 바닥까지 내려온 것이다.
+        if(_playerSensor.IsGrounded) return;
+        // 벽이 아직 앞에 있으면 칠이 끊긴 것이므로, 사람 형태로 바꾸고 끝낸다.
+        if (_playerSensor.IsWall)
+        {
+            _playerState.SetPlayerForm(PlayerForm.Human);
+            return;
+        }
+        // 벽이 없고 W를 누르고 있으면 꼭대기에 닿은 것이므로, _playerMovement의 JumpFromWallTop()을 부른다.
+        if (_playerMovement.MoveInput.y > 0)
+        {
+            _playerMovement.JumpFromWallTop();   
+        }
+    }
+
     private void UpdateMoveState()
     {
-        // CanDive()가 true이면 움직임 상태를 Diving으로 바꾸고 끝낸다. 벽 옆에서도 잠수할 수 있도록 아래의 벽 검사보다 먼저 한다.
+        // CanClimb()이 true이면 움직임 상태를 Climbing으로 바꾸고 끝낸다. 우리 팀 색 바닥에 서서도 오를 수 있도록 아래의 잠수 검사보다 먼저 한다.
+        if (CanClimb())
+        {
+            _playerState.SetMoveState(MoveState.Climbing);
+            return;
+        }
+        // 여기까지 왔는데 움직임 상태가 아직 Climbing이면 방금 떨어진 것이므로 LeaveWall()을 부른다.
+
+        if (_playerState.MoveState == MoveState.Climbing)
+        {
+            LeaveWall();   
+        }
+        
+        // CanDive()가 true이면 움직임 상태를 Diving으로 바꾸고 끝낸다.
         if (CanDive())
         {
             _playerState.SetMoveState(MoveState.Diving);
             return;
         }
         
-        if (_playerSensor.IsWall)
-        {
-            _playerState.SetMoveState(MoveState.Climbing);
-        }
-        else if (_playerSensor.IsGrounded)
+
+        if (_playerSensor.IsGrounded)
         {
             _playerState.SetMoveState(MoveState.Ground);
         }
