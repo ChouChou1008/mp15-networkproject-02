@@ -19,7 +19,6 @@ MonoBehaviour:
   _minExtend: 1.4
   _maxAngle: 10
   _minAngle: 60
-  _isHoldArea: 1
   _scoreInterval: 0.2
   _playerLayer:
     serializedVersion: 2
