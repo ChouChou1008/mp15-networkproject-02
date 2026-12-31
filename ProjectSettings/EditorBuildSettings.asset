@@ -9,6 +9,8 @@ EditorBuildSettings:
     path: Assets/01_Scenes/Game.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/01_Scenes/bicheongan/bicheonganTestScene.unity
+    guid: 4ea639322a464944a8535a75e6bc0fce
     path: Assets/01_Scenes/woghks62/Scenes/SampleScene.unity
     guid: 094769eece3b31a49979cd3ed05ab3cd
   m_configObjects:
