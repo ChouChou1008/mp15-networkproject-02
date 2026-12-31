@@ -15,6 +15,8 @@ public class SplashManager : MonoBehaviour
     [SerializeField] private Vector3 _diveScale = new Vector3(1.5f, 0.7f, 1.5f);
     [Tooltip("잠수에서 나올 때 튀김의 크기 배율. Y는 높이, X와 Z는 넓이이다")]
     [SerializeField] private Vector3 _comeOutScale = new Vector3(1.2f, 1.6f, 1.2f);
+    [Tooltip("사망할 때 터지는 프리팹. 다 끝나면 스스로 지워지도록 루트의 Stop Action을 Destroy로 둔다")]
+    [SerializeField] private ParticleSystem _burstPrefab;
 
     // 쉬고 있는 튀김을 모아 두는 풀과, 재생 중인 튀김의 목록
     private ObjectPool<ParticleSystem> _particlePools;
@@ -42,6 +44,21 @@ public class SplashManager : MonoBehaviour
                 PlayScaled(position, normal, _diveScale, color);
                 break;
 
+        }
+    }
+
+    // position에서 사방으로 터지는 잉크를 재생한다. color는 처치한 팀의 색이다.
+    // 사망은 가끔 일어나므로 풀을 쓰지 않는다. 프리팹이 끝나면 스스로 지워진다.
+    public void PlayBurst(Vector3 position, Color color)
+    {
+        ParticleSystem burst = Instantiate(_burstPrefab, position, Quaternion.identity);
+
+        // 막과 방울은 파티클이 따로이므로 모두 팀 색으로 바꾼다. Play On Awake로 재생되므로 Play를 부르지 않는다.
+        ParticleSystem[] components = burst.transform.GetComponentsInChildren<ParticleSystem>();
+        for (int i = 0; i < components.Length; i++)
+        {
+            MainModule main = components[i].main;
+            main.startColor = color;
         }
     }
 

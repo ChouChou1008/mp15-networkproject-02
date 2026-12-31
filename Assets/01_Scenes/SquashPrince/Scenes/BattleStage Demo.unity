@@ -444,6 +444,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2470622502
       objectReference: {fileID: 0}
+    - target: {fileID: 4067575749773770488, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
+      propertyPath: _groundLayer.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
     - target: {fileID: 4415915366750461581, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
       propertyPath: m_Name
       value: Map
@@ -488,6 +492,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6435652101988264244, guid: 2d851546cf537144599768ea4ff85c6d, type: 3}
+      propertyPath: _burstPrefab
+      value: 
+      objectReference: {fileID: 7634622870110318022, guid: 3179372d88159454cbf17d72804a309b, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

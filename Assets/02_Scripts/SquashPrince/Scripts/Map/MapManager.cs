@@ -25,6 +25,14 @@ public class MapManager : NetworkBehaviour
     [SerializeField] private SpawnZone _redSpawn;
     [SerializeField] private SpawnZone _blueSpawn;
 
+    [Header("사망")]
+    [Tooltip("사망한 자리를 칠하는 반지름(m)")]
+    [SerializeField] private float _deathRadius = 2.5f;
+    [Tooltip("사망한 위치에서 아래로 바닥을 찾는 거리(m). 이보다 높은 공중에서 죽으면 칠하지 않는다")]
+    [SerializeField] private float _deathRayLength = 3f;
+    [Tooltip("사망했을 때 칠할 바닥의 레이어")]
+    [SerializeField] private LayerMask _groundLayer;
+
     // 칠한 비율(0~100). 방장만 쓰고 모두가 읽는다.
     private readonly NetworkVariable<float> _redScore = new NetworkVariable<float>();
     private readonly NetworkVariable<float> _blueScore = new NetworkVariable<float>();
@@ -176,6 +184,26 @@ public class MapManager : NetworkBehaviour
         PaintRpc(point, end, normal, strokeRadius, team, true);
     }
 
+    // 사망한 자리에서 잉크를 터뜨리고 주변 바닥을 칠한다. 방장만 한 번 부른다. 바다에 빠져 죽으면 부르지 않는다.
+    // position은 죽은 사람의 발밑, team은 처치한 팀이다. 아래에 바닥이 없으면 터지기만 하고 칠하지 않는다.
+    public void PaintDeath(Vector3 position, Team team)
+    {
+        if (!IsServer || !_isPaintEnabled) return;
+
+        // 높은 공중에서 죽어도 터지는 모습은 나오도록 바닥을 찾기 전에 부른다.
+        PlayBurstRpc(position, team);
+
+        // 발밑은 바닥과 거의 붙어 있어 레이가 바닥 안에서 시작할 수 있다. 조금 위에서 쏘고, 올린 만큼 길이도 늘린다.
+        float calibrate = 0.5f;
+        if (Physics.Raycast(position + Vector3.up * calibrate, Vector3.down, out RaycastHit hit, _deathRayLength + calibrate, _groundLayer))
+        {
+            Vector3 point = hit.point;
+
+            // 양 끝이 같으면 원으로 칠한다. 모두에게 보내는 일은 Paint가 한다.
+            Paint(point, point, hit.normal, _deathRadius, team);
+        }
+    }
+
     // position이 team에게 적 리스폰 구역인지 알려 준다.
     // 무기는 총알 위치를 넣어 true면 총알을 없애고, 체력은 맞은 사람의 위치를 넣어 true면 피해를 무시한다.
     public bool IsEnemySpawn(Team team, Vector3 position)
@@ -285,6 +313,13 @@ public class MapManager : NetworkBehaviour
     private void PlaySplashRpc(Vector3 position, Vector3 normal, Team team, bool wasDiving)
     {
         _splashManager.PlayDive(position, normal, GetTeamColor(team), wasDiving);
+    }
+
+    // 모든 플레이어에서 실행된다. 터지는 모습만 재생하고, 칠하기는 PaintRpc가 맡는다.
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlayBurstRpc(Vector3 position, Team team)
+    {
+        _splashManager.PlayBurst(position, GetTeamColor(team));
     }
 
     [Rpc(SendTo.ClientsAndHost)]
