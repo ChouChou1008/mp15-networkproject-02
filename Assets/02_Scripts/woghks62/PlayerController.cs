@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private Team _team;
     [SerializeField] private Team _enemyTeam;
+
+    [SerializeField] private int _diveMoveSpeed = 8;    // 잠수 중 이동 속도
     
     public PlayerSensor PlayerSensor => _playerSensor;
     public PlayerState PlayerState => _playerState;
@@ -24,6 +26,8 @@ public class PlayerController : MonoBehaviour
         _playerSensor.Sense();          // 플레이어 앞, 아래로 레이 체크 (벽, 바닥)
         CheckGroundColor(_playerSensor.GroundHit);
         UpdateMoveState();              // 위에서 레이로 체크한 값으로 플레이어 움직임 상태 변환
+        // ApplyDiveSpeed()를 부른다. 이번에 바뀐 움직임 상태로 정한 속도를 Move()가 바로 쓸 수 있는 자리에 둔다.
+        ApplyDiveSpeed();
         _playerMovement.Move();         
     }
 
@@ -47,6 +51,14 @@ public class PlayerController : MonoBehaviour
             _playerState.SetGroundType(GroundType.TeamGround);
             Debug.Log("속도 증가");
             // 속도, 점프 힘 변화 값 임시
+            // 잠수 중이 아니면 빈 바닥과 같은 값을 넣고 끝낸다. 사람 형태는 아군 땅에서도 빨라지지 않는다.
+            if (_playerState.MoveState != MoveState.Diving)
+            {
+                _playerMovement.MoveSpeed = 5;
+                _playerMovement.JumpForce = 5;
+                return;
+            }
+            
             _playerMovement.MoveSpeed = 8;
             _playerMovement.JumpForce = 8;
         }
@@ -70,6 +82,16 @@ public class PlayerController : MonoBehaviour
         }
     }
     
+    // 잠수 중일 때만 이동 속도를 올린다.
+    // 잠수가 끝나면 CheckGroundColor()가 바닥에 맞는 속도로 되돌리므로, 여기서는 되돌리지 않는다.
+    private void ApplyDiveSpeed()
+    {
+        // _playerState의 움직임 상태가 Diving이 아니면 끝낸다.
+        if (_playerState.MoveState != MoveState.Diving) return;
+        // _playerMovement의 MoveSpeed에 _diveMoveSpeed를 넣는다.
+        _playerMovement.MoveSpeed = _diveMoveSpeed;
+    }
+
     // 해파리 형태로 우리 팀 색 바닥에 서 있을 때만 잠수할 수 있다.
     // 매번 다시 확인하므로, 잠수 중에 조건이 하나라도 어긋나면 잠수에서 나온다.
     private bool CanDive()

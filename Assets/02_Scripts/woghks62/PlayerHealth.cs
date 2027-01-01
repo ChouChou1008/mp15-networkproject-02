@@ -8,15 +8,22 @@ public class PlayerHealth : NetworkBehaviour
 {
     [SerializeField] private float _maxHealth = 100f;
 
+    [Header("자동 회복")]
+    [SerializeField] private float _recoveryDelay = 1f;             // 마지막 피격 뒤 회복을 시작할 때까지의 시간(초)
+    [SerializeField] private float _recoveryPerSecond = 10f;        // 평소의 초당 회복량
+    [SerializeField] private float _diveRecoveryPerSecond = 50f;    // 잠수 중의 초당 회복량
+
     // 기본 설정이라 읽기는 모두, 쓰기는 서버만 할 수 있다.
     private readonly NetworkVariable<float> _currentHealth = new NetworkVariable<float>();
 
     private PlayerState _playerState;
+    private float _lastDamageTime;      // 마지막으로 피해를 받은 시각
 
     public float CurrentHealth => _currentHealth.Value;
 
     private void Awake() => CacheComponents();
-    
+
+    private void Update() => RecoverHealth();
 
     public override void OnNetworkSpawn()
     {
@@ -50,6 +57,35 @@ public class PlayerHealth : NetworkBehaviour
         {
             _currentHealth.Value = 0;
         }
+        // _lastDamageTime에 지금 시각(Time.time)을 넣는다.
+        _lastDamageTime = Time.time;
+    }
+
+    // 마지막 피격 뒤 일정 시간이 지나면 최대 체력까지 조금씩 회복한다. 매 프레임 불린다.
+    private void RecoverHealth()
+    {
+        // 서버가 아니면 끝낸다.
+        if (!IsServer) return;
+        // 체력이 0 이하이면 끝낸다. 죽은 플레이어는 회복하지 않는다.
+        if(_currentHealth.Value <= 0f) return;
+        // 체력이 이미 _maxHealth 이상이면 끝낸다.
+        if(_currentHealth.Value >= _maxHealth) return;
+        // 마지막 피격 뒤 지난 시간이 _recoveryDelay보다 짧으면 끝낸다.
+        if (Time.time - _lastDamageTime < _recoveryDelay) return;
+        // 체력에 GetRecoveryPerSecond()와 Time.deltaTime을 곱한 값을 더한다. _maxHealth를 넘지 않게 한다.
+        _currentHealth.Value += GetRecoveryPerSecond() * Time.deltaTime;
+        if (_currentHealth.Value >= _maxHealth)
+        {
+            _currentHealth.Value = _maxHealth;
+        }
+    }
+
+    // 지금 적용할 초당 회복량을 고른다.
+    private float GetRecoveryPerSecond()
+    {
+        // _playerState의 움직임 상태가 Diving이면 _diveRecoveryPerSecond를, 아니면 _recoveryPerSecond를 돌려준다.
+        if (_playerState.MoveState == MoveState.Diving) return _diveRecoveryPerSecond;
+        else return _recoveryPerSecond;
     }
 
     // 바다에 빠졌을 때처럼 남은 체력과 관계없이 바로 죽일 때 서버에서 부른다.
