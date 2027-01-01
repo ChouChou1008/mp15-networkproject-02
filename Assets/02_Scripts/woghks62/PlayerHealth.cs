@@ -51,6 +51,9 @@ public class PlayerHealth : NetworkBehaviour
         if (damage <= 0) return;
         // 이미 체력이 0이면 끝낸다.
         if (_currentHealth.Value <= 0) return;
+        // 잠수 중에는 무적이라 피해를 받지 않는다. 발밑이 상대 팀 색으로 바뀌면 잠수가 풀리므로 무적도 함께 끝난다.
+        // _playerState의 움직임 상태가 Diving이면 끝낸다.
+        if (_playerState.MoveState == MoveState.Diving) return;
         // 체력에서 피해량을 뺀다. 0보다 작아지지 않게 한다.
         _currentHealth.Value -= damage;
         if (_currentHealth.Value <= 0)
