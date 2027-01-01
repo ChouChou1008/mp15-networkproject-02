@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class Roller : NetworkBehaviour
@@ -45,7 +44,7 @@ public class Roller : NetworkBehaviour
     private bool _isRollReserved; // 휘두르기가 끝나면 굴릴지. 마지막 명령이 가로 공격이면 true (Owner만 사용)
     private bool _isVerticalMode; // 키를 누르면 세로로 공격할지. 플레이어가 정한다 (Owner만 사용)
 
-    private Team _team = Team.Blue;
+    private Team _team = Team.Blue; //임시팀 지우기
 
     // 플레이어 파트가 이동 속도를 정할 때 읽는다.
     public bool IsRolling => _isRolling.Value;
@@ -233,7 +232,6 @@ public class Roller : NetworkBehaviour
         // TODO 3: _bulletCount만큼 반복하며
         for (int i = 0; i < _bulletCount; i++)
         {
-            //   3-1: 이번 덩어리의 각도를 구한다. 첫 번째는 -전체/2, 마지막은 +전체/2이다.
             float result = (-total/2) +  (total / (_bulletCount - 1)* i);
             //   3-2: _muzzle의 회전에 그 각도를 더한다. 세로는 X축, 가로는 Y축으로 돌린다.
             Quaternion offer = isVertical ?  Quaternion.Euler(result, 0,0) :  Quaternion.Euler(0, result, 0);
