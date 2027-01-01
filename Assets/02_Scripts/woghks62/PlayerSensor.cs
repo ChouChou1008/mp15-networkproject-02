@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerSensor : MonoBehaviour
+public class PlayerSensor : NetworkBehaviour
 {
     [SerializeField] private LayerMask _wallLayer;
     [SerializeField] private LayerMask _groundLayer;

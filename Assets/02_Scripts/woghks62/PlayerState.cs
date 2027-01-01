@@ -1,14 +1,19 @@
 using System;
+using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerState : MonoBehaviour
+public class PlayerState : NetworkBehaviour
 {
-    private PlayerForm _playerForm;
+    private readonly NetworkVariable<PlayerForm> _playerForm = 
+        new NetworkVariable<PlayerForm>(
+            PlayerForm.Human,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Owner);
     private MoveState _moveState;
     private GroundType _groundType;
     private LifeState _lifeState;
     
-    public PlayerForm PlayerForm => _playerForm;
+    public PlayerForm PlayerForm => _playerForm.Value;
     public MoveState MoveState => _moveState;
     public GroundType GroundType => _groundType;
     public LifeState LifeState => _lifeState;
@@ -17,11 +22,20 @@ public class PlayerState : MonoBehaviour
     public event Action<MoveState> OnMoveStateChanged;      // 움직임 변경 : 잠수,걷기,벽오르기 등
     public event Action<LifeState>  OnLifeStateChanged;     // 상태 변경 : 죽음, 무적, 생존
 
+    public override void OnNetworkSpawn()
+    {
+        BindFormEvent();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        UnbindFormEvent();
+    }
+
     public void SetPlayerForm(PlayerForm playerForm)
     {
-        if(_playerForm == playerForm) return;
-        _playerForm = playerForm;
-        OnPlayerFormChanged?.Invoke(_playerForm);
+        if(_playerForm.Value == playerForm) return;
+        _playerForm.Value = playerForm;
     }
 
     public void SetMoveState(MoveState moveState)
@@ -43,6 +57,21 @@ public class PlayerState : MonoBehaviour
         if(_lifeState == lifeState) return;
         _lifeState = lifeState;
         OnLifeStateChanged?.Invoke(_lifeState);
+    }
+
+    private void HandleFormChange(PlayerForm prevPlayerForm, PlayerForm newPlayerForm)
+    {
+        OnPlayerFormChanged?.Invoke(newPlayerForm);
+    }
+
+    private void BindFormEvent()
+    {
+        _playerForm.OnValueChanged += HandleFormChange;
+    }
+
+    private void UnbindFormEvent()
+    {
+        _playerForm.OnValueChanged -= HandleFormChange;
     }
     
 }
