@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : NetworkBehaviour
 {
     [SerializeField] private PlayerSensor _playerSensor;
     [SerializeField] private PlayerState _playerState;
@@ -23,6 +24,8 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if(!IsOwner) return;
+        
         _playerSensor.Sense();          // 플레이어 앞, 아래로 레이 체크 (벽, 바닥)
         CheckGroundColor(_playerSensor.GroundHit);
         UpdateMoveState();              // 위에서 레이로 체크한 값으로 플레이어 움직임 상태 변환

@@ -1,8 +1,9 @@
 using System;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : NetworkBehaviour
 {
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private InputActionReference _jumpAction;
@@ -25,10 +26,13 @@ public class PlayerMovement : MonoBehaviour
     public Vector2 MoveInput => _moveInput;
     
     private void Awake() => CahceCompoenets();
-    private void OnEnable() => BindInputEvents();
+    public override void OnNetworkSpawn() => BindInputEvents();
+    public override void OnNetworkDespawn()  => UnbindInputEvents();
 
     public void Move()
     {
+        if(!IsOwner) return;
+        
         // 움직임 상태가 Climbing이면 _rigidbody의 useGravity를 끄고, 아니면 켠다. 켜 두면 벽에 가만히 있어도 미끄러진다.
         // Climbing이면 Climb()을 부르고 끝낸다.
         if (_playerController.PlayerState.MoveState == MoveState.Climbing)
@@ -57,6 +61,7 @@ public class PlayerMovement : MonoBehaviour
     // 벽 꼭대기에 닿았을 때 PlayerController가 부른다.
     public void JumpFromWallTop()
     {
+        if(!IsOwner) return;
         // _rigidbody의 linearVelocity에서 x와 z는 그대로 두고 y만 _wallTopJumpForce로 바꾼다. AddForce를 쓰면 오르던 속도에 더해져 너무 높이 뛴다.
         _rigidbody.linearVelocity = new Vector3(_rigidbody.linearVelocity.x, _wallTopJumpForce, _rigidbody.linearVelocity.z);
     }
@@ -64,6 +69,8 @@ public class PlayerMovement : MonoBehaviour
     // 벽을 따라 움직인다. W/S는 위아래, A/D는 좌우이다. 입력이 없으면 멈춰서 붙어 있는다.
     private void Climb()
     {
+        if(!IsOwner) return;
+        
         // PlayerSensor의 WallHit에서 벽의 normal을 가져온다.
         Vector3 normal = _playerController.PlayerSensor.WallHit.normal;
         
@@ -83,10 +90,10 @@ public class PlayerMovement : MonoBehaviour
         _rigidbody.linearVelocity = _velocity;
     }
 
-    private void OnDisable() => UnbindInputEvents();
-
     private void BindInputEvents()
     {
+        if(!IsOwner) return;
+
         _moveAction.action.Enable();
         _jumpAction.action.Enable();
         _moveAction.action.performed += OnMove;
@@ -96,6 +103,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void UnbindInputEvents()
     {
+        if(!IsOwner) return;
+
         _moveAction.action.Disable();
         _jumpAction.action.Disable();
         _moveAction.action.performed -= OnMove;
@@ -110,19 +119,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnJump(InputAction.CallbackContext ctx)
     {
+        if(!IsOwner) return;
         // 움직임 상태가 Climbing이면 끝낸다. 오르는 중에는 점프하지 않는다.
         if(_playerController.PlayerState.MoveState == MoveState.Climbing) return;
-        
-        // 나중에 변신 후 벽에 붙었을때 사용
-        /*
-         if (_playerController.PlayerSensor.IsWall)
-        {
-            _rigidbody.AddForce(transform.up + _playerController.PlayerSensor.WallHit.normal * 20, ForceMode.Impulse);
-            _rigidbody.AddForce(transform.up * _jumpForce, ForceMode.Impulse);
-            return;
-        }
-        */
-        
         
         if (!_playerController.PlayerSensor.IsGrounded) return;
         

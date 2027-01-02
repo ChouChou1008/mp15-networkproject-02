@@ -1,10 +1,11 @@
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Diving 키를 누르는 동안 해파리, 떼면 사람 형태가 된다.
 // 형태 값은 PlayerState가 가지고, 이 스크립트는 형태 변경 요청과 모델 교체를 맡는다.
 // 잠수하는 동안에는 해파리 모델을 바닥에 절반쯤 박힌 높이로 내린다.
-public class PlayerFormChanger : MonoBehaviour
+public class PlayerFormChanger : NetworkBehaviour
 {
     [SerializeField] private InputActionReference _divingAction;
     [SerializeField] private GameObject _humanModel;
@@ -13,10 +14,10 @@ public class PlayerFormChanger : MonoBehaviour
 
     private PlayerState _playerState;
     private Vector3 _jellyFishStartPosition;            // 해파리 모델의 처음 위치 (부모 기준)
-
+    
     private void Awake() => CacheComponents();
 
-    private void OnEnable()
+    public override void OnNetworkSpawn()
     {
         BindFormEvent();
         BindMoveEvent();
@@ -26,7 +27,7 @@ public class PlayerFormChanger : MonoBehaviour
     private void Start() => Init();
 
     // 입력을 끌 때 형태가 바뀔 수 있으므로, 형태 이벤트를 나중에 해제한다.
-    private void OnDisable()
+    public override void OnNetworkDespawn()
     {
         UnbindInputEvents();
         UnbindMoveEvent();
@@ -68,6 +69,7 @@ public class PlayerFormChanger : MonoBehaviour
             _jellyFishModel.SetActive(false);
             _humanModel.SetActive(true);
         }
+        
     }
 
     // 움직임 상태가 바뀌었을 때 PlayerState의 이벤트로 불린다.
@@ -102,6 +104,7 @@ public class PlayerFormChanger : MonoBehaviour
 
     private void BindInputEvents()
     {
+        if(!IsOwner) return;
         // _divingAction의 액션을 켠다.
         _divingAction.action.Enable();
         // performed에 OnDivingPerformed를, canceled에 OnDivingCanceled를 등록한다.
@@ -111,6 +114,7 @@ public class PlayerFormChanger : MonoBehaviour
 
     private void UnbindInputEvents()
     {
+        if(!IsOwner) return;
         // _divingAction의 액션을 끈다. 누르던 중이면 이때 canceled가 불려 형태가 돌아오므로, 등록 해제보다 먼저 한다.
         _divingAction.action.Disable();
         // BindInputEvents()에서 등록한 것을 모두 해제한다.
@@ -157,5 +161,6 @@ public class PlayerFormChanger : MonoBehaviour
     {
         // 시작할 때 모델이 현재 형태와 맞도록, _playerState의 PlayerForm으로 ChangeModel()을 부른다.
         ChangeModel(_playerState.PlayerForm);
+        ChangeModelHeight(_playerState.MoveState == MoveState.Diving);
     }
 }
