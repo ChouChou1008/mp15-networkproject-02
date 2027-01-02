@@ -4304,6 +4304,7 @@ GameObject:
   - component: {fileID: 1545921181}
   - component: {fileID: 1545921183}
   - component: {fileID: 1545921182}
+  - component: {fileID: 1545921190}
   m_Layer: 5
   m_Name: RoomPanel
   m_TagString: Untagged
@@ -4367,6 +4368,52 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1545921190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545921180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e6de735639cebf42999c2b8d6bd7261, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomSceneUI
+  _lobbySceneName: LobbyScene
+  _gameSceneName: Game
+  _roomNameText: {fileID: 441398581}
+  _roomCodeText: {fileID: 906325602}
+  _backButton: {fileID: 569020538}
+  _readyButton: {fileID: 1658134091}
+  _startButton: {fileID: 281911974}
+  _playerRows:
+  - {fileID: 744197774}
+  - {fileID: 1878469331}
+  - {fileID: 183169275}
+  - {fileID: 1505909599}
+  - {fileID: 726530124}
+  - {fileID: 729416753}
+  - {fileID: 574348633}
+  - {fileID: 1425746758}
+  _playerIdTexts:
+  - {fileID: 2058130108}
+  - {fileID: 851933530}
+  - {fileID: 1102660402}
+  - {fileID: 495542076}
+  - {fileID: 1357719022}
+  - {fileID: 1465375385}
+  - {fileID: 790065896}
+  - {fileID: 513169805}
+  _playerReadyMarks:
+  - {fileID: 1932015678}
+  - {fileID: 971775382}
+  - {fileID: 371109446}
+  - {fileID: 611503133}
+  - {fileID: 956810041}
+  - {fileID: 1136853067}
+  - {fileID: 65087760}
+  - {fileID: 1149264484}
 --- !u!222 &1545921183
 CanvasRenderer:
   m_ObjectHideFlags: 0
