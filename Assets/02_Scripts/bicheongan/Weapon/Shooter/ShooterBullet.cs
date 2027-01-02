@@ -5,11 +5,14 @@ public class ShooterBullet : MonoBehaviour
 {
     [SerializeField] private float _speed;
     [SerializeField] private float _lifetime;
+    [SerializeField] private float _GravityTime = 2;
     [SerializeField] private LayerMask _hitLayer;
     [SerializeField] private Rigidbody _rigidbody;
 
     private Shooter _shooter; //쏜 무기
-    private bool _isOwner; // 내 것인지
+    private bool _canJudge;
+
+    private Vector3 _direction;
 
     private void Awake()
     {
@@ -18,46 +21,54 @@ public class ShooterBullet : MonoBehaviour
     private void Start()
     {
         StartLifetime();
+        MoveForward();
     }
-    private void Update() => MoveForward();
 
-
-    private void OnTriggerEnter(Collider other)
+    private void FixedUpdate()
     {
-        if ((_hitLayer.value & (1 << other.gameObject.layer)) != 0)
+        _direction = _rigidbody.linearVelocity;
+    }
+
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (_canJudge)
         {
-            if (_isOwner)
-            {
-                Debug.Log($"충돌: {other.name}, 내 탄: {_isOwner}");
-                _shooter.Hit(other, transform.position);
-            }
+            ContactPoint contactPoint = collision.GetContact(0);
+#if UNITY_EDITOR
+            Debug.Log($"충돌: {collision.gameObject.name}, 내 탄: {_canJudge}");
+#endif
+            _shooter.Hit(collision.collider, contactPoint.point, _direction, contactPoint.normal);
         }
         Destroy(gameObject);
     }
 
-    public void Init(Shooter shooter, bool isOwner)
+    public void Init(Shooter shooter, bool canJudge)
     {
         _shooter = shooter;
-        _isOwner = isOwner;
+        _canJudge = canJudge;
     }
 
 
     private void MoveForward()
     {
-        transform.position += transform.forward * _speed * Time.deltaTime;
+        _rigidbody.linearVelocity = transform.forward * _speed;
     }
 
     private void StartLifetime()
     {
-        // 코루틴으로 일정 시간 후 중력 활성화
         StartCoroutine(DespawnAfterLifetime());
-
+        StartCoroutine(ActiveGravity());
+    }
+    private IEnumerator ActiveGravity()
+    {
+        yield return new WaitForSeconds(_GravityTime);
+        _rigidbody.useGravity = true;
     }
     private IEnumerator DespawnAfterLifetime()
     {
         yield return new WaitForSeconds(_lifetime);
-        _rigidbody.isKinematic = false;
-        _rigidbody.useGravity = true;
+        Destroy(gameObject);
     }
 
     private void CacheComponents()

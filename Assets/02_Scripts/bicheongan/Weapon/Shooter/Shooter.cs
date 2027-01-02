@@ -11,6 +11,9 @@ public class Shooter : NetworkBehaviour
     [SerializeField] private int _weaponDamage;
     [SerializeField] private ShooterBullet _bullet;
     [SerializeField] private Transform _muzzle;
+    [SerializeField] private float _paintRadius = 0.5f;
+
+    private Team _team = Team.Blue; //임시팀 지우기
 
     private float _nextShot;
 
@@ -54,36 +57,28 @@ public class Shooter : NetworkBehaviour
     {
         Debug.Log(" 생성 시작");
         ShooterBullet bullet = Instantiate(_bullet, _muzzle.position, _muzzle.rotation);
-        bullet.Init(this, IsOwner);
+        // TODO [서버 판정 1]: 방장의 총알만 판정하게 한다.
+        if (!IsServer) return;
+        bullet.Init(this, IsServer);
     }
-
-    public void Hit(Collider other, Vector3 hitPosition)
+    public void Hit(Collider other, Vector3 point, Vector3 direction, Vector3 normal)
     {
         if (other.TryGetComponent(out Playerhealth health))
         {
-            HitPlayerRpc(health);
+            HitPlayer(health);
             return;
         }
-        PaintRpc(hitPosition);
+        MapManager.Instance.PaintShot(point, direction, normal, _paintRadius, _team);
     }
 
-    //서버에 데미지 전달 요청
-    [Rpc(SendTo.Server)]
-    private void HitPlayerRpc(NetworkBehaviourReference target)
+    private void HitPlayer(NetworkBehaviourReference target)
     {
         if (!target.TryGet(out Playerhealth targetObject)) return;
         if (targetObject.OwnerClientId == OwnerClientId) return; // 자기 자신 제외(임시) 무기가 어디에 장착 되는지에 따라 변경
 
-
         targetObject.TakeDamage(_weaponDamage);
     }
 
-    // 서버에 색칠 임시 요청
-    [Rpc(SendTo.Server)]
-    private void PaintRpc(Vector3 hitPosition)
-    {
-        Debug.Log($"서버 칠 요청: {hitPosition}");
-    }
 
     private void CacheComponents()
     {
