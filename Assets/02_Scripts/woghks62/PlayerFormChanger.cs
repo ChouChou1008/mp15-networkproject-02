@@ -75,7 +75,6 @@ public class PlayerFormChanger : NetworkBehaviour
     // 움직임 상태가 바뀌었을 때 PlayerState의 이벤트로 불린다.
     private void HandleMoveStateChanged(MoveState moveState)
     {
-        if(!IsOwner) return;
         // moveState가 Diving인지를 ChangeModelHeight()에 넘긴다.
         if (moveState == MoveState.Diving)
         {
@@ -162,5 +161,6 @@ public class PlayerFormChanger : NetworkBehaviour
     {
         // 시작할 때 모델이 현재 형태와 맞도록, _playerState의 PlayerForm으로 ChangeModel()을 부른다.
         ChangeModel(_playerState.PlayerForm);
+        ChangeModelHeight(_playerState.MoveState == MoveState.Diving);
     }
 }

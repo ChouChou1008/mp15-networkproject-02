@@ -26,7 +26,8 @@ public class PlayerMovement : NetworkBehaviour
     public Vector2 MoveInput => _moveInput;
     
     private void Awake() => CahceCompoenets();
-    private void OnEnable() => BindInputEvents();
+    public override void OnNetworkSpawn() => BindInputEvents();
+    public override void OnNetworkDespawn()  => UnbindInputEvents();
 
     public void Move()
     {
@@ -68,6 +69,8 @@ public class PlayerMovement : NetworkBehaviour
     // 벽을 따라 움직인다. W/S는 위아래, A/D는 좌우이다. 입력이 없으면 멈춰서 붙어 있는다.
     private void Climb()
     {
+        if(!IsOwner) return;
+        
         // PlayerSensor의 WallHit에서 벽의 normal을 가져온다.
         Vector3 normal = _playerController.PlayerSensor.WallHit.normal;
         
@@ -87,10 +90,10 @@ public class PlayerMovement : NetworkBehaviour
         _rigidbody.linearVelocity = _velocity;
     }
 
-    private void OnDisable() => UnbindInputEvents();
-
     private void BindInputEvents()
     {
+        if(!IsOwner) return;
+
         _moveAction.action.Enable();
         _jumpAction.action.Enable();
         _moveAction.action.performed += OnMove;
@@ -100,6 +103,8 @@ public class PlayerMovement : NetworkBehaviour
 
     private void UnbindInputEvents()
     {
+        if(!IsOwner) return;
+
         _moveAction.action.Disable();
         _jumpAction.action.Disable();
         _moveAction.action.performed -= OnMove;
@@ -117,17 +122,6 @@ public class PlayerMovement : NetworkBehaviour
         if(!IsOwner) return;
         // 움직임 상태가 Climbing이면 끝낸다. 오르는 중에는 점프하지 않는다.
         if(_playerController.PlayerState.MoveState == MoveState.Climbing) return;
-        
-        // 나중에 변신 후 벽에 붙었을때 사용
-        /*
-         if (_playerController.PlayerSensor.IsWall)
-        {
-            _rigidbody.AddForce(transform.up + _playerController.PlayerSensor.WallHit.normal * 20, ForceMode.Impulse);
-            _rigidbody.AddForce(transform.up * _jumpForce, ForceMode.Impulse);
-            return;
-        }
-        */
-        
         
         if (!_playerController.PlayerSensor.IsGrounded) return;
         

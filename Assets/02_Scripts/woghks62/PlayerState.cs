@@ -9,12 +9,16 @@ public class PlayerState : NetworkBehaviour
             PlayerForm.Human,
             NetworkVariableReadPermission.Everyone,
             NetworkVariableWritePermission.Owner);
-    private MoveState _moveState;
+    private readonly NetworkVariable<MoveState> _moveState
+        = new NetworkVariable<MoveState>(
+            MoveState.Ground,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Owner);
     private GroundType _groundType;
     private LifeState _lifeState;
     
     public PlayerForm PlayerForm => _playerForm.Value;
-    public MoveState MoveState => _moveState;
+    public MoveState MoveState => _moveState.Value;
     public GroundType GroundType => _groundType;
     public LifeState LifeState => _lifeState;
     
@@ -40,9 +44,9 @@ public class PlayerState : NetworkBehaviour
 
     public void SetMoveState(MoveState moveState)
     {
-        if(_moveState == moveState) return;
-        _moveState = moveState;
-        OnMoveStateChanged?.Invoke(_moveState);
+        if(_moveState.Value == moveState) return;
+        _moveState.Value = moveState;
+        //OnMoveStateChanged?.Invoke(_moveState);
     }
 
     // 바닥 상태는 다른 스크립트가 읽기만 하므로 변경 이벤트가 없다.
@@ -64,14 +68,21 @@ public class PlayerState : NetworkBehaviour
         OnPlayerFormChanged?.Invoke(newPlayerForm);
     }
 
+    private void HandleStateChange(MoveState prevMoveState, MoveState newMoveState)
+    {
+        OnMoveStateChanged?.Invoke(newMoveState);
+    }
+
     private void BindFormEvent()
     {
         _playerForm.OnValueChanged += HandleFormChange;
+        _moveState.OnValueChanged += HandleStateChange;
     }
 
     private void UnbindFormEvent()
     {
         _playerForm.OnValueChanged -= HandleFormChange;
+        _moveState.OnValueChanged -= HandleStateChange;
     }
     
 }
