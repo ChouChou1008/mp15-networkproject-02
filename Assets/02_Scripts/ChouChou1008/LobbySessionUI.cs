@@ -41,6 +41,7 @@ public class LobbySessionUI : MonoBehaviour
     
     [Header("방 패널의 뒤로 가기")]
     [SerializeField] private Button _makeRoomPanelBack;
+    [SerializeField] private Button _joinRoomPanelBack;
 
     private int _currentWeaponIndex; // 지금 선택된 무기 번호 (_weapons 배열과 같은 순서)
 
@@ -79,6 +80,8 @@ public class LobbySessionUI : MonoBehaviour
         _weapons[2].onClick.AddListener(OnSlosherButtonCheck);
         
         _makeRoomPanelBack.onClick.AddListener(OnRoomBackButtonCheck);
+        // TODO: 방 찾기의 뒤로 가기 버튼(_joinRoomPanelBack)도 같은 메서드로 등록한다.
+        _joinRoomPanelBack.onClick.AddListener(OnRoomBackButtonCheck);
     }
     private void UnbindButtonEvents()
     {
@@ -96,6 +99,8 @@ public class LobbySessionUI : MonoBehaviour
         _weapons[2].onClick.RemoveListener(OnSlosherButtonCheck);
         
         _makeRoomPanelBack.onClick.RemoveListener(OnRoomBackButtonCheck);
+        _joinRoomPanelBack.onClick.RemoveListener(OnRoomBackButtonCheck);
+        // TODO: 방 찾기의 뒤로 가기 버튼(_joinRoomPanelBack)도 해제한다.
     }
 
     // 로비의 패널 중 하나만 보이게 하는 공통 메서드
@@ -183,9 +188,6 @@ public class LobbySessionUI : MonoBehaviour
 
     private  void MainLobbySetPlayingName()
     {
-        
-
-        
             FirebaseUser user =  FirebaseAuth.DefaultInstance.CurrentUser;
             if (user == null)
             {
